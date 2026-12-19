@@ -45,7 +45,7 @@ function pick(){
 function demo(){prepare(sampleSet());$('status').textContent='离线 · 合成图库';pick()}
 $('restore').onclick=demo;$('example').onchange=pick;$('search').onclick=run;$('reset').onclick=reset
 function selected(){return rank.filter(a=>marked.has(a.id)).sort((a,b)=>a.time.localeCompare(b.time))}
-function toggle(a){marked.has(a.id)?marked.delete(a.id):marked.add(a.id);render()}
+function toggle(a){marked.has(a.id)?marked.delete(a.id):marked.add(a.id);render();saveReview()}
 function view(a){
  focus=a
  const c=$('full');c.width=a.img.width;c.height=a.img.height
@@ -90,7 +90,7 @@ function render(){
  el.querySelector('img').src=a.src;el.onclick=()=>view(a);$('timeline').append(el)
  })
 }
-$('clear').onclick=()=>{marked.clear();render()}
+$('clear').onclick=()=>{marked.clear();render();saveReview()}
 $('showAll').onclick=()=>{all=!all;render()}
 $('export').onclick=()=>{
  const a=document.createElement('a')
@@ -135,3 +135,15 @@ $('load').onclick=async()=>{
  }catch(e){$('failure').textContent=e.message}finally{$('load').disabled=false}
 }
 demo()
+
+function saveReview(){
+ try{
+  const ref=$('example')?$('example').value:''
+  const items=selected().map(a=>({cam:a.cam,time:a.time,score:a.score,name:a.name||('合成图'+a.id)}))
+  fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,items:items})})
+   .then(r=>r.ok?r.json():Promise.reject())
+   .then(d=>{$('status').textContent='本机离线 · 已存 SQLite 复核记录 '+d.total+' 条'})
+   .catch(()=>{})
+ }catch(e){}
+}
+fetch('/api/reviews').then(r=>r.ok?r.json():Promise.reject()).then(d=>{$('status').textContent='本机离线 · 复核库 '+d.total+' 条'}).catch(()=>{});

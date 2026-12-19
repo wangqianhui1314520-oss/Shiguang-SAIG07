@@ -15,3 +15,10 @@
 visual.js 多尺度滑窗、色相/明度分箱，整块和上下区直方图交集按 72:28 加权。分数只用于排序，始终显示候选，即使无目标。相似配色、暗光、微小目标或严重遮挡易混淆。虚线仅串联照片拍摄时间，非人的真实轨迹。没有身份、面部模板或跨图身份匹配。
 
 服务启动后用已安装 Playwright 和 Chrome 的 Python 运行 python -B -X utf8 tools/evaluate.py。脚本重写 docs/results.csv、docs/screens。三组各有 4 点 × 6 种目标，逐个检索，前四找回的正确图片数 / 各目标实际图数总和。自绘图颜色明显、非现场盲测，不代表真实照片。无第三方权重；Python 许可见 runtime/LICENSE.txt。
+
+## 本版补充（2026-12-19）
+
+- **浅色 / 深色主题**：右上角「深色/浅色」按钮切换，选择记入浏览器 localStorage（`theme.js` + `style.css` 的 `html[data-theme="dark"]` 覆盖）。
+- **前后端分离 + 本机数据库**：`start.py` 提供本机 HTTP API（`GET /api/reviews` 查询、`POST /api/reviews` 保存），人工勾选的复核时间线写入本机 SQLite `local/reviews.db`（`reviews` 表：保存时间、参考样例、点位、时间、外观分、文件名）。图片像素仍只在浏览器内处理、不上传服务器（CSP `connect-src 'self'`）。`local/` 已加入 `.gitignore`，不入库。
+- **手机适配**：页面含 viewport，`style.css` 提供 1110px / 740px 两档断点（窄屏单列/两列卡片）。
+- **模型与预训练说明**：本版（Final）是纯前端像素外观检索——多尺度滑窗 + 色相/明度直方图，**不含深度学习模型，不存在预训练权重，也不需要训练/微调**；需要 RT-DETR + DINOv2/SigLIP 2 的 AI 版本在同级 `07/AI` 目录（依赖 09 的运行时与权重），未并入本版。
