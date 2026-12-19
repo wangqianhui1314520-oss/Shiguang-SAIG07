@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>拾光 · 多点位图片复核</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<header><div class="row"><b class="logo">07</b><h1>拾光 <small>街区图像复核</small></h1></div><div class="row"><span id="status">本机离线</span><button id="restore">演示图库</button><button id="batch">更换图库</button></div></header>
+<main>
+<div class="headline"><div><label>STILL IMAGE &nbsp; / &nbsp; 04 SITES</label><h2>外观检索与时间线</h2></div><p id="hint">限授权静态图片 · 不使用人脸 · 仅供人工复核</p></div>
+<section>
+<div class="panel"><div class="row"><b>参考图</b><button id="change">更换参考图</button></div>
+<select id="example" aria-label="演示样例"><option>湖蓝拉杆箱</option><option>橘红双肩包</option><option>靛蓝外套</option><option>金黄手提袋</option><option>翠绿电动车</option><option>紫色收纳箱</option></select>
+<canvas width=480 height=272 id="crop"></canvas>
+<p>拖动框选物品、衣物或背包，避开头部和背景。</p>
+<div class="row"><button id="reset">重选区域</button><button class="primary" id="search">检索候选 →</button></div></div>
+<div class="panel"><div class="row"><b>街区平面图</b><span id="kind"></span></div>
+<svg viewBox="0 0 520 294" id="map" role="img" aria-label="点位与候选时间顺序">
+<defs><pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#bbd8cc" /></pattern></defs>
+<rect width="520" height="294" fill="#e5eae8"/>
+<path d="M0 8H520V57Q240 83 0 52Z" fill="#b6dfed"/>
+<path d="M0 89H182V167H0ZM335 80H520V170H335Z" fill="url(#stripes)"/>
+<g stroke="white" stroke-width="13" fill="none"><path d="M0 66 Q255 90 520 60M0 198H520M80 0V294M258 75V294M432 66V294M0 290L258 73"/></g>
+<g fill="#c8d6d3"><path d="M95 87H180V118H95ZM193 145H238V180H193ZM277 95H321V135H277ZM331 92H403V180H331ZM92 211H227V260H92ZM111 267H225V282H111ZM270 225H374V275H270ZM383 212H405V246H383ZM446 114H515V168H446Z"/></g>
+<g fill="#6b8385" font-size="12" text-anchor="middle"><text x="252" y="28">江　岸　水　道</text><text x="147" y="241">会展中心</text><text x="360" y="140">美术馆</text><text x="33" y="278">模拟街区</text><text x="495" y="32">N ↑</text></g>
+<g id="lines"></g><g id="pins"></g></svg>
+<p>点击点位查看关联图片。虚线只表示照片先后，不是实际行进路线或身份结论。</p></div>
+<div class="panel"><div class="row"><b id="title">拍摄时间</b><button id="clear">清空选择</button></div>
+<div id="timeline"></div><p id="tip">在候选图中勾选、复核后导出。</p>
+<div class="row"><button id="export" disabled>导出 CSV</button><button class="primary" id="report" hidden>上报至综合平台</button></div></div>
+</section>
+<div class="row results"><h3>候选图片 <span id="stats"></span></h3><button id="showAll">显示全部</button></div>
+<div id="cards"></div></main>
+<dialog id="detail"><div class="row"><b id="caption"></b><button id="close">关闭 ×</button></div><canvas id="full"></canvas><p>绿色框表示近似区域，非精确分割。仅将目检相关的图片加入时间线。</p><div class="row"><button id="use">用作参考图</button><button id="check" class="primary"></button></div></dialog>
+<dialog id="importer"><div class="row"><b>更换图库</b><button id="cancel">关闭 ×</button></div><p>请选择已获授权、未含人脸的静态 JPG / PNG，不接受真实监控。只在本页内存中读取。</p><p>单日素材，每张文件名以点位 A–D、下划线、6 位时间开头，例如 B_140208_01.jpg。<br>也可按点位逐组选择，文件名以 140208 开头。无时间不推测，不加入时间线。</p><div id="inputs"></div><p>共 1–80 张，每张 ≤ 12 MB / 2000 万像素。新图库将替换当前图库。</p><p id="failure"></p><button id="load" class="primary">载入并检索</button></dialog>
+<input hidden id="file" type="file" accept=".jpg,.jpeg,.png"><script src="samples.js"></script><script src="visual.js"></script><script src="app.js"></script></html>
